@@ -109,11 +109,17 @@ static void sdio_remove_card(void *wcn_dev)
 	return sdiohal_remove_card(wcn_dev);
 }
 
+static enum wcn_hard_intf_type sdio_get_hwintf_type(void)
+{
+	return HW_TYPE_SDIO;
+}
+
 static struct sprdwcn_bus_ops sdiohal_bus_ops = {
 	.preinit = sdio_preinit,
 	.deinit = sdio_preexit,
 	.chn_init = sdio_chn_init,
 	.chn_deinit = sdio_chn_deinit,
+	.get_hwintf_type = sdio_get_hwintf_type,
 	.list_alloc = sdio_buf_list_alloc,
 	.list_free = sdio_buf_list_free,
 	.push_list = sdio_list_push,

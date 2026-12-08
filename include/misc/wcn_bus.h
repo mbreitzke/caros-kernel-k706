@@ -1,9 +1,12 @@
 #ifndef __WCN_BUS_H__
 #define __WCN_BUS_H__
 
-#define HW_TYPE_SDIO 0
-#define HW_TYPE_PCIE 1
-#define HW_TYPE_SIPC 2
+enum wcn_hard_intf_type {
+	HW_TYPE_SDIO,
+	HW_TYPE_PCIE,
+	HW_TYPE_SIPC,
+	HW_TYPE_INVALIED
+};
 #define CHN_MAX_NUM 32
 #define PUB_HEAD_RSV 4
 
@@ -103,6 +106,7 @@ struct sprdwcn_bus_ops {
 	int (*chn_init)(struct mchn_ops_t *ops);
 	int (*chn_deinit)(struct mchn_ops_t *ops);
 
+	enum wcn_hard_intf_type (*get_hwintf_type)(void);
 	int (*get_bus_status)(void);
 
 	/*
